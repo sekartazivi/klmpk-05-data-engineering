@@ -1,6 +1,6 @@
 # Pipeline Data Medallion dari Aplikasi Microservices Bank Syariah: Integrasi NATS, RustFS, Apache Airflow, Data Quality, dan Dashboard Analitik
 
-**M. Zaki Marpiansyah, Denvi Sekartazi Iskandar**
+**M. Zaki Marpiansyah (241552010015), Denvi Sekartazi Iskandar (241552010020)**
 
 [ISI: Program Studi ..., Fakultas ..., Universitas ..., Kota, Indonesia]
 [ISI: email penulis]
