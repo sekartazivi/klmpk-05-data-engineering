@@ -1,0 +1,45 @@
+# NODE 1 (Data Engineering) - RustFS data lake + collector
+# cp .env.example .env  (isi IP & NATS aplikasi sumber), lalu:
+#   docker compose up -d --build
+name: bank-de-node1
+
+services:
+  rustfs:
+    image: rustfs/rustfs:latest
+    environment:
+      RUSTFS_ACCESS_KEY: lakeadmin
+      RUSTFS_SECRET_KEY: lakeadmin123
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes: ["lake-data:/data"]
+
+  lake-init:
+    build:
+      context: ../../ingestion/collector
+    command: ["python", "/app/create_buckets.py"]
+    environment:
+      S3_ENDPOINT: http://rustfs:9000
+      S3_ACCESS_KEY: lakeadmin
+      S3_SECRET_KEY: lakeadmin123
+      S3_BUCKETS: bronze,silver,gold,state
+    volumes:
+      - ../../ingestion/init/create_buckets.py:/app/create_buckets.py:ro
+    depends_on: [rustfs]
+
+  collector:
+    build:
+      context: ../../ingestion/collector
+    environment:
+      NATS_URL: ${DS_NATS_URL:?isi DS_NATS_URL di .env}
+      S3_ENDPOINT: http://rustfs:9000
+      S3_ACCESS_KEY: lakeadmin
+      S3_SECRET_KEY: lakeadmin123
+      S3_BUCKET_BRONZE: bronze
+      SUBSCRIBE_SUBJECTS: transfer.completed,audit.events
+    depends_on:
+      lake-init: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+volumes:
+  lake-data:

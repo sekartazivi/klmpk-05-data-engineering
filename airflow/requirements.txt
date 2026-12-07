@@ -1,0 +1,6 @@
+polars==1.17.1
+boto3==1.35.60
+pyarrow==18.1.0
+scikit-learn==1.5.2
+joblib==1.4.2
+numpy==1.26.4

@@ -1,0 +1,30 @@
+# NODE 3 (Data Engineering) - Warehouse PostgreSQL + Dashboard Streamlit
+#   docker compose up -d --build
+name: bank-de-node3
+
+services:
+  postgres-warehouse:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: warehouse
+      POSTGRES_PASSWORD: warehouse
+      POSTGRES_DB: warehouse
+    ports: ["5435:5432"]
+    volumes: ["warehouse-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U warehouse"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+
+  dashboard:
+    build:
+      context: ../../dashboard
+    environment:
+      WAREHOUSE_DSN: postgresql://warehouse:warehouse@postgres-warehouse:5432/warehouse
+    ports: ["8501:8501"]
+    depends_on:
+      postgres-warehouse: { condition: service_healthy }
+
+volumes:
+  warehouse-data:
