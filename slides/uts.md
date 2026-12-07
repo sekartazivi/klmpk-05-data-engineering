@@ -14,6 +14,8 @@ title: UTS Data Engineering - Kelompok 5
 M. Zaki Marpiansyah (241552010015)
 Denvi Sekartazi Iskandar (241552010020)
 
+STMIK Tazkia - Teknik Informatika
+
 ---
 
 ## Latar Belakang

@@ -2,8 +2,8 @@
 
 **M. Zaki Marpiansyah (241552010015), Denvi Sekartazi Iskandar (241552010020)**
 
-[ISI: Program Studi ..., Fakultas ..., Universitas ..., Kota, Indonesia]
-[ISI: email penulis]
+Program Studi Teknik Informatika, STMIK Tazkia, Indonesia
+Email: 241552010015.zaki@student.stmik.tazkia.ac.id, 241552010020.denvi@student.stmik.tazkia.ac.id
 
 ---
 

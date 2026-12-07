@@ -1,6 +1,6 @@
 # Data Pipeline Microservices -> Bronze/Silver/Gold -> Dashboard
 
-UTS **Data Engineering (MITI.505)** - Kelompok 5
+UTS **Data Engineering (MITI.505)** - Kelompok 5, Teknik Informatika, STMIK Tazkia
 M. Zaki Marpiansyah (241552010015) & Denvi Sekartazi Iskandar (241552010020)
 
 Pipeline data end-to-end yang mengambil event dari **aplikasi UTS Sistem Terdistribusi

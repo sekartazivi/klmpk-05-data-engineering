@@ -2,6 +2,7 @@
 
 **Judul:** Data Pipeline dari Aplikasi Microservices: Bronze, Silver, Gold sampai Dashboard
 **Anggota:** M. Zaki Marpiansyah (241552010015), Denvi Sekartazi Iskandar (241552010020)
+**Institusi:** STMIK Tazkia - Teknik Informatika
 **Tanggal:** [ISI]
 
 > Catatan: kerangka ini memakai hasil uji nyata pada satu mesin. Bagian bertanda
